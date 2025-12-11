@@ -14,11 +14,12 @@
 Таблицы БД:
 
 - пользователи users: id / login / password / registed_at / role_id
-  роли
 
-- статьи roles: id / name
+- роли roles: id / name
 
-- posts: id / title / image_url / content / published_at комментарии comments: id / author_id / post_id / content
+- статьи posts: id / title / image_url / content / published_at
+
+- комментарии comments: id / author_id / post_id / content
 
 Схема состояния на BFF:
 
