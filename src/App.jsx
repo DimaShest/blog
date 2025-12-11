@@ -5,6 +5,7 @@ export const App = () => {
 		padding: 10px;
 		text-align: center;
 	`;
+
 	return (
 		<Div>
 			<i class="fa fa-battery-full fa-2x"></i>
