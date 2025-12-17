@@ -1,20 +1,32 @@
 import { Outlet, Route, Routes } from 'react-router-dom';
+import { Header } from './components';
 import styled from 'styled-components';
 
-const Header = () => <div>Шапка</div>;
 const Footer = () => <div>Футер</div>;
 
-export const Blog = () => {
-	const Content = styled.div`
-		margin: 120px 0;
-		padding: 10px;
-	`;
-	const H2 = styled.h2`
-		text-align: center;
-	`;
+const Content = styled.div`
+	margin: 120px 0;
+	padding: 10px;
+	// height: 100%;
+	min-height: 2000px;
+`;
+const H2 = styled.h2`
+	text-align: center;
+`;
 
+const AppColumn = styled.div`
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	width: 1000px;
+	background-color: #fff;
+	min-height: 100%;
+	margin: 0 auto;
+`;
+
+export const Blog = () => {
 	return (
-		<>
+		<AppColumn>
 			<Header />
 			<Content>
 				{/* <Outlet /> */}
@@ -30,6 +42,6 @@ export const Blog = () => {
 				</Routes>
 			</Content>
 			<Footer />
-		</>
+		</AppColumn>
 	);
 };
