@@ -1,8 +1,6 @@
 import { Outlet, Route, Routes } from 'react-router-dom';
-import { Header } from './components';
+import { Footer, Header } from './components';
 import styled from 'styled-components';
-
-const Footer = () => <div>Футер</div>;
 
 const Content = styled.div`
 	margin: 120px 0;

@@ -5,8 +5,7 @@ const Description = styled.div`
 	font-style: italic;
 	font-weight: 400;
 	font-size: 18px;
-	line-height: 22px
-	margin-top: 10px;
+	line-height: 22px;
 `;
 
 const HeaderContainer = ({ className }) => (
@@ -33,4 +32,5 @@ export const Header = styled(HeaderContainer)`
 	background-color: #fff;
 	display: flex;
 	justify-content: space-between;
+	align-items: center;
 `;

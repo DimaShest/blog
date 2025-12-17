@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 const IconContainer = ({ className, id }) => (
 	<div className={className}>
-		<i class={`fa ${id}`}></i>
+		<i className={`fa ${id}`}></i>
 	</div>
 );
 

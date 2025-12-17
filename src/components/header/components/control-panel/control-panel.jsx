@@ -22,10 +22,10 @@ const Back = styled.div`
 	}
 `;
 
-const ControlPanelContainer = ({ className }) => {
+export const ControlPanel = () => {
 	const navigate = useNavigate();
 	return (
-		<div className={className}>
+		<div>
 			<RightAligned>
 				<Button onClick={() => navigate('/login')}>Войти</Button>
 			</RightAligned>
@@ -43,7 +43,3 @@ const ControlPanelContainer = ({ className }) => {
 		</div>
 	);
 };
-
-export const ControlPanel = styled(ControlPanelContainer)`
-	margin-top: 5px;
-`;
