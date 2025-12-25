@@ -1,14 +1,15 @@
-import { useEffect, useState } from 'react';
-import { useDispatch, useSelector, useStore } from 'react-redux';
+import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link, Navigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { server } from '../../bff';
-import { Button, H2, Input } from '../../components';
+import { AuthFormError, Button, H2, Input } from '../../components';
+import { useResetForm } from '../../hooks';
 import { ROLE } from '../../constants';
-import { selectUserRole } from '../../selectors';
 import { setUser } from '../../actions';
+import { selectUserRole } from '../../selectors';
 import styled from 'styled-components';
 
 const authFormSheme = yup.object().shape({
@@ -32,12 +33,7 @@ const authFormSheme = yup.object().shape({
 const StyledLink = styled(Link)`
 	margin: 20px auto;
 	text-decoration: underline;
-`;
-
-const ErrorMessage = styled.div`
-	background-color: rgba(243, 147, 147, 1);
-	padding: 10px;
-	margin-top: 10px;
+	font-size: 18px;
 `;
 
 const AuthorizationContainer = ({ className }) => {
@@ -54,23 +50,12 @@ const AuthorizationContainer = ({ className }) => {
 	const [serverError, setServerError] = useState(null);
 	const dispatch = useDispatch();
 	const roleId = useSelector(selectUserRole);
-	const store = useStore();
 
-	useEffect(() => {
-		let currentWasLogout = store.getState().app.wasLogout;
-
-		return store.subscribe(() => {
-			let previousWasLogout = currentWasLogout;
-			currentWasLogout = store.getState().app.wasLogout;
-
-			if (previousWasLogout !== currentWasLogout) reset();
-		});
-	}, [reset, store]);
+	useResetForm(reset);
 
 	const onSubmit = ({ login, password }) => {
 		server.authorize(login, password).then(({ error, res }) => {
 			if (error) setServerError(`Ошибка сервера: ${error}`);
-
 			if (res) dispatch(setUser(res));
 		});
 	};
@@ -97,7 +82,7 @@ const AuthorizationContainer = ({ className }) => {
 				<Button type="submit" disabled={formError}>
 					Авторизоваться
 				</Button>
-				{errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
+				{errorMessage && <AuthFormError>{errorMessage}</AuthFormError>}
 				<StyledLink to="/register">Регистрация</StyledLink>
 			</form>
 		</div>

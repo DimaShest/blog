@@ -1,7 +1,4 @@
-import { getUsers } from './getUsers';
-
-export const getUser = async (loginToFind) => {
-	const users = await getUsers();
-
-	return users.find(({ login }) => loginToFind === login);
-};
+export const getUser = (loginToFind) =>
+	fetch(`http://localhost:3005/users?login=${loginToFind}`)
+		.then((loadedUser) => loadedUser.json())
+		.then(([loadedUser1]) => loadedUser1);
