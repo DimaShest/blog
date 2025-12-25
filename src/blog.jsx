@@ -1,15 +1,12 @@
 import { Outlet, Route, Routes } from 'react-router-dom';
 import { Footer, Header } from './components';
 import styled from 'styled-components';
+import { Authorization } from './pages';
 
 const Content = styled.div`
-	margin: 120px 0;
+	margin: 120px 0 0 0;
 	padding: 10px;
-	// height: 100%;
-	min-height: 2000px;
-`;
-const H2 = styled.h2`
-	text-align: center;
+	height: 100%;
 `;
 
 const AppColumn = styled.div`
@@ -18,7 +15,7 @@ const AppColumn = styled.div`
 	justify-content: space-between;
 	width: 1000px;
 	background-color: #fff;
-	min-height: 100%;
+	min-height: 100vh;
 	margin: 0 auto;
 `;
 
@@ -28,10 +25,9 @@ export const Blog = () => {
 			<Header />
 			<Content>
 				{/* <Outlet /> */}
-				<H2>Контент страницы</H2>
 				<Routes>
 					<Route path="/" element={<div>Главная</div>} />
-					<Route path="/login" element={<div>Авторизация</div>} />
+					<Route path="/login" element={<Authorization />} />
 					<Route path="/register" element={<div>Регистрация</div>} />
 					<Route path="/users" element={<div>Пользователи</div>} />
 					<Route path="/post" element={<div>Новая статья</div>} />

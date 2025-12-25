@@ -1,19 +1,20 @@
+import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
-import { Icon } from '../../../../components';
+import { logout } from '../../../../actions';
+import { Button, Icon } from '../../../../components';
+import { ROLE } from '../../../../constants';
+import {
+	selectUserLogin,
+	selectUserRole,
+	selectUserSession,
+} from '../../../../selectors';
 import styled from 'styled-components';
 
 const RightAligned = styled.div`
 	display: flex;
 	justify-content: end;
-`;
-
-const Button = styled.button`
-	font-size: 18px;
+	align-items: center;
 	height: 32px;
-	width: 100px;
-	&:hover {
-		cursor: pointer;
-	}
 `;
 
 const Back = styled.div`
@@ -22,12 +23,35 @@ const Back = styled.div`
 	}
 `;
 
+const UserName = styled.div`
+	font-size: 18px;
+	font-weight: bold;
+`;
+
 export const ControlPanel = () => {
 	const navigate = useNavigate();
+	const dispatch = useDispatch();
+	const login = useSelector(selectUserLogin);
+	const roleId = useSelector(selectUserRole);
+	const session = useSelector(selectUserSession);
+
 	return (
 		<div>
 			<RightAligned>
-				<Button onClick={() => navigate('/login')}>Войти</Button>
+				{roleId === ROLE.GUEST ? (
+					<Button onClick={() => navigate('/login')}>Войти</Button>
+				) : (
+					<>
+						<UserName>{login}</UserName>
+						<Back
+							onClick={() => {
+								dispatch(logout(session));
+							}}
+						>
+							<Icon id="fa-sign-out" margin="0 0 0 16px" />
+						</Back>
+					</>
+				)}
 			</RightAligned>
 			<RightAligned>
 				<Back onClick={() => navigate(-1)}>

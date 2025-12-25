@@ -1,5 +1,6 @@
 export const ROLE = {
-	ADMIN: '001',
-	MODERATOR: '002',
-	READER: '003',
+	ADMIN: 1,
+	MODERATOR: 2,
+	READER: 3,
+	GUEST: 4,
 };
