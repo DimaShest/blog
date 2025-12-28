@@ -13,7 +13,7 @@
 
 Таблицы БД:
 
-- пользователи users: id / login / password / registed_at / role_id
+- пользователи users: id / login / password / registered_at / role_id
 
 - роли roles: id / name
 

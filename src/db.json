@@ -4,22 +4,15 @@
       "id": "001",
       "login": "dima",
       "password": "qwerty321",
-      "registed_at": "2025-10-22 21:12",
+      "registered_at": "2025-10-22 21:12",
       "role_id": 1
     },
     {
-      "login": "dima3",
+      "login": "dima1",
       "password": "qwerty321",
-      "registed_at": "2034-01-31 21:53",
-      "role_id": 3,
-      "id": "J_2j7fz"
-    },
-    {
-      "login": "ivan",
-      "password": "qwerty321",
-      "registed_at": "2034-12-21 08:11",
-      "role_id": 3,
-      "id": "LV9X3e4"
+      "registered_at": "2044-01-21 13:50",
+      "role_id": 2,
+      "id": "3B1F8Y8"
     }
   ],
   "roles": [

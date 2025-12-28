@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
-const IconContainer = ({ className, id }) => (
-	<div className={className}>
+const IconContainer = ({ className, id, ...props }) => (
+	<div className={className} {...props}>
 		<i className={`fa ${id}`}></i>
 	</div>
 );
@@ -9,4 +9,10 @@ const IconContainer = ({ className, id }) => (
 export const Icon = styled(IconContainer)`
 	font-size: ${({ size = '22px' }) => size};
 	margin: ${({ margin = '0' }) => margin};
+	color: ${({ disabled }) => (disabled ? '#ccc' : '#000')};
+
+	&:hover {
+		cursor: pointer;
+		color: ${({ disabled }) => (disabled ? '#ccc' : '#4d4a4aff')};
+	}
 `;

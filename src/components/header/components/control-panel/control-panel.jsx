@@ -17,12 +17,6 @@ const RightAligned = styled.div`
 	height: 32px;
 `;
 
-const Back = styled.div`
-	&:hover {
-		cursor: pointer;
-	}
-`;
-
 const UserName = styled.div`
 	font-size: 18px;
 	font-weight: bold;
@@ -43,20 +37,23 @@ export const ControlPanel = () => {
 				) : (
 					<>
 						<UserName>{login}</UserName>
-						<Back
+
+						<Icon
+							id="fa-sign-out"
+							margin="0 0 0 16px"
 							onClick={() => {
 								dispatch(logout(session));
 							}}
-						>
-							<Icon id="fa-sign-out" margin="0 0 0 16px" />
-						</Back>
+						/>
 					</>
 				)}
 			</RightAligned>
 			<RightAligned>
-				<Back onClick={() => navigate(-1)}>
-					<Icon id="fa-backward" margin="10px 0 0 0px" />
-				</Back>
+				<Icon
+					id="fa-backward"
+					margin="10px 0 0 0px"
+					onClick={() => navigate(-1)}
+				/>
 				<Link to="/post">
 					<Icon id="fa-file-text-o" margin="10px 0 0 16px" />
 				</Link>

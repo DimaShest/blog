@@ -72,11 +72,13 @@ const AuthorizationContainer = ({ className }) => {
 				<Input
 					type="text"
 					placeholder="Логин..."
+					autoComplete="on"
 					{...register('login', { onChange: () => setServerError(null) })}
 				/>
 				<Input
 					type="password"
 					placeholder="Пароль..."
+					autoComplete="on"
 					{...register('password', { onChange: () => setServerError(null) })}
 				/>
 				<Button type="submit" disabled={formError}>
