@@ -1,7 +1,28 @@
+import { useDispatch } from 'react-redux';
+import { CLOSE_MODAL, openModal, removeCommentAsync } from '../../../../../../actions';
 import { Icon } from '../../../../../../components';
 import styled from 'styled-components';
+import { useServerRequest } from '../../../../../../hooks';
 
-const CommentContainer = ({ className, author, publishedAt, content }) => {
+const CommentContainer = ({ className, postId, id, author, publishedAt, content }) => {
+	const dispatch = useDispatch();
+	const serverRequest = useServerRequest();
+
+	const onRemoveComment = () => {
+		dispatch(
+			openModal({
+				text: 'Удалить комментарий?',
+				onConfirm: () => {
+					dispatch(removeCommentAsync(serverRequest, id, postId));
+					dispatch(CLOSE_MODAL);
+				},
+				onCancel: () => {
+					dispatch(CLOSE_MODAL);
+				},
+			}),
+		);
+	};
+
 	return (
 		<div className={className}>
 			<div className="comment-info">
@@ -17,7 +38,7 @@ const CommentContainer = ({ className, author, publishedAt, content }) => {
 				</div>
 				<div>{content}</div>
 			</div>
-			<Icon id="fa-trash-o" margin="0 0 0 5px" />
+			<Icon id="fa-trash-o" margin="0 0 0 5px" onClick={onRemoveComment} />
 		</div>
 	);
 };

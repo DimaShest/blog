@@ -11,3 +11,4 @@ export * from './delete-session';
 export * from './get-post-comments';
 export * from './get-user-login';
 export * from './add-post-comment';
+export * from './delete-post-comment';

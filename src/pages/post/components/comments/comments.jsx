@@ -44,6 +44,8 @@ const CommentsContainer = ({ className }) => {
 				{comments.map(({ id: commentId, author, publishedAt, content }) => (
 					<Comment
 						key={commentId}
+						id={commentId}
+						postId={postId}
 						author={author}
 						publishedAt={publishedAt}
 						content={content}

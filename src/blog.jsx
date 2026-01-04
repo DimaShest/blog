@@ -1,7 +1,7 @@
 import { useDispatch } from 'react-redux';
 import { Route, Routes } from 'react-router-dom';
 import { Authorization, Post, Registration, Users } from './pages';
-import { Footer, Header } from './components';
+import { Footer, Header, Modal } from './components';
 import { setUser } from './actions';
 import styled from 'styled-components';
 
@@ -46,6 +46,7 @@ export const Blog = () => {
 				</Routes>
 			</Page>
 			<Footer />
+			<Modal />
 		</AppColumn>
 	);
 };
