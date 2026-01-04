@@ -1,21 +1,22 @@
-import { getRoles } from '../api';
+import { getUsers } from '../api';
 import { ROLE } from '../constants';
 import { sessions } from '../sessions';
 
-export const fetchRoles = async (session) => {
+export const fetchUsers = async (hash) => {
 	const accessRoles = [ROLE.ADMIN];
+	const access = await sessions.access(hash, accessRoles);
 
-	if (!sessions.access(session, accessRoles)) {
+	if (!access) {
 		return {
 			error: 'У вас нет доступа.',
 			res: null,
 		};
 	}
 
-	const roles = await getRoles();
+	const users = await getUsers();
 
 	return {
 		error: null,
-		res: roles,
+		res: users,
 	};
 };

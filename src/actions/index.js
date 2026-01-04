@@ -1,3 +1,6 @@
 export * from './action-type';
-export * from './setUser';
+export * from './set-user';
 export * from './logout';
+export * from './load-post-async';
+export * from './set-post';
+export * from './add-comment-async';

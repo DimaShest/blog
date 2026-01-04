@@ -50,10 +50,13 @@ const RegistrationContainer = ({ className }) => {
 	const roleId = useSelector(selectUserRole);
 
 	const onSubmit = ({ login, password }) => {
-		server.register(login, password).then(({ error, res }) => {
-			if (error) setServerError(`Ошибка сервера: ${error}`);
+		server.register(login, password).then(({ error, res: userData }) => {
+			if (error) {
+				setServerError(`Ошибка сервера: ${error}`);
+			}
 
-			if (res) dispatch(setUser(res));
+			dispatch(setUser(userData));
+			sessionStorage.setItem('userData', JSON.stringify(userData));
 		});
 	};
 

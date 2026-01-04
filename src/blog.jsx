@@ -1,6 +1,8 @@
+import { useDispatch } from 'react-redux';
 import { Route, Routes } from 'react-router-dom';
-import { Authorization, Registration, Users } from './pages';
+import { Authorization, Post, Registration, Users } from './pages';
 import { Footer, Header } from './components';
+import { setUser } from './actions';
 import styled from 'styled-components';
 
 const Page = styled.div`
@@ -20,6 +22,15 @@ const AppColumn = styled.div`
 `;
 
 export const Blog = () => {
+	const dispatch = useDispatch();
+
+	const currentUserDataJSON = sessionStorage.getItem('userData');
+	const currentUserData = JSON.parse(currentUserDataJSON);
+
+	if (currentUserData) {
+		dispatch(setUser(currentUserData));
+	}
+
 	return (
 		<AppColumn>
 			<Header />
@@ -30,7 +41,7 @@ export const Blog = () => {
 					<Route path="/register" element={<Registration />} />
 					<Route path="/users" element={<Users />} />
 					<Route path="/post" element={<div>Новая статья</div>} />
-					<Route path="/post/:post_id" element={<div>Статья</div>} />
+					<Route path="/post/:id" element={<Post />} />
 					<Route path="*" element={<div>Ошибка</div>} />
 				</Routes>
 			</Page>

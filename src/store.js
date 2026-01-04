@@ -8,7 +8,7 @@ import {
 	postsReducer,
 } from './reducers';
 
-const composeEnhancers = window.__REACT_DEVTOOLS_EXTENSION_COMPOSE || compose;
+const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
 
 const reducer = combineReducers({
 	app: appReducer,

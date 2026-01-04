@@ -1,0 +1,84 @@
+import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useServerRequest } from '../../../../hooks';
+import { Icon } from '../../../../components';
+import { addCommentAsync } from '../../../../actions';
+import { Comment } from './components';
+import styled from 'styled-components';
+
+const CommentsContainer = ({ className }) => {
+	const [newCommentContent, setNewCommentContent] = useState('');
+	const serverRequest = useServerRequest();
+	const dispatch = useDispatch();
+
+	const comments = useSelector(({ post }) => post.comments);
+	const userId = useSelector(({ user }) => user.id);
+	const postId = useSelector(({ post }) => post.id);
+	const session = useSelector(({ user }) => user.session);
+
+	const onAddNewComment = () => {
+		const newComment = { postId, authorId: userId, content: newCommentContent };
+
+		dispatch(addCommentAsync(serverRequest, newComment));
+		setNewCommentContent('');
+	};
+
+	return (
+		<div className={className}>
+			{session && (
+				<div className="new-comment">
+					<textarea
+						value={newCommentContent}
+						onChange={({ target }) => setNewCommentContent(target.value)}
+						placeholder="Комментарий..."
+					></textarea>
+					<Icon
+						id="fa-paper-plane-o"
+						margin="0 0 0 5px"
+						onClick={onAddNewComment}
+					/>
+				</div>
+			)}
+
+			<div className="comments-list">
+				{comments.map(({ id: commentId, author, publishedAt, content }) => (
+					<Comment
+						key={commentId}
+						author={author}
+						publishedAt={publishedAt}
+						content={content}
+					/>
+				))}
+			</div>
+		</div>
+	);
+};
+
+export const Comments = styled(CommentsContainer)`
+	margin: 20px auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+
+	& i {
+		width: 22px;
+	}
+
+	& .new-comment {
+		display: flex;
+	}
+
+	& textarea {
+		width: 500px;
+		min-height: 100px;
+		margin-bottom: 10px;
+		font-size: 16px;
+		padding: 5px;
+		resize: vertical;
+	}
+
+	& .comments-list {
+		display: flex;
+		flex-direction: column;
+	}
+`;

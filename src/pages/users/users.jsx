@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
+import { useServerRequest } from '../../hooks';
 import { Content, H2 } from '../../components';
 import { TableRow, UserRow } from './components';
-import styled from 'styled-components';
-import { useServerRequest } from '../../hooks/';
 import { ROLE } from '../../constants';
+import styled from 'styled-components';
 
 const UsersContainer = ({ className }) => {
 	const [users, setUsers] = useState([]);

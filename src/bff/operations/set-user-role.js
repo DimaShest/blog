@@ -1,18 +1,20 @@
-import { deleteUser } from '../api';
+import { updateUserRole } from '../api';
 import { ROLE } from '../constants';
 import { sessions } from '../sessions';
 
-export const removeUser = async (session, userId) => {
+export const setUserRole = async (hash, userId, userRole) => {
 	const accessRoles = [ROLE.ADMIN];
 
-	if (!sessions.access(session, accessRoles)) {
+	const access = await sessions.access(hash, accessRoles);
+
+	if (!access) {
 		return {
 			error: 'У вас нет доступа.',
 			res: null,
 		};
 	}
 
-	await deleteUser(userId);
+	await updateUserRole(userId, userRole);
 
 	return {
 		error: null,

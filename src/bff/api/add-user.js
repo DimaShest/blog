@@ -1,5 +1,6 @@
-import { generateDate } from '../utils/generate-date';
+import { generateDate } from '../utils';
 import { ROLE } from '../../constants';
+import { transformUser } from '../transformers';
 
 export const addUser = (login, password) =>
 	fetch('http://localhost:3005/users', {
@@ -13,11 +14,4 @@ export const addUser = (login, password) =>
 		}),
 	})
 		.then((addedUser) => addedUser.json())
-		.then((addedUser) => {
-			return {
-				id: addedUser.id,
-				login: addedUser.login,
-				registeredAt: addedUser.registered_at,
-				roleId: addedUser.role_id,
-			};
-		});
+		.then((addedUser) => transformUser(addedUser));

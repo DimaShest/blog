@@ -5,3 +5,6 @@ export * from './fetch-users';
 export * from './fetch-roles';
 export * from './set-user-role';
 export * from './remove-user';
+export * from './fetch-post';
+export * from './fetch-post-comments';
+export * from './create-post-comment';

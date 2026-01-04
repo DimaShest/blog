@@ -29,6 +29,10 @@ export const ControlPanel = () => {
 	const roleId = useSelector(selectUserRole);
 	const session = useSelector(selectUserSession);
 
+	const onLogout = () => {
+		dispatch(logout(session));
+		sessionStorage.removeItem('userData');
+	};
 	return (
 		<div>
 			<RightAligned>
@@ -38,13 +42,7 @@ export const ControlPanel = () => {
 					<>
 						<UserName>{login}</UserName>
 
-						<Icon
-							id="fa-sign-out"
-							margin="0 0 0 16px"
-							onClick={() => {
-								dispatch(logout(session));
-							}}
-						/>
+						<Icon id="fa-sign-out" margin="0 0 0 16px" onClick={onLogout} />
 					</>
 				)}
 			</RightAligned>

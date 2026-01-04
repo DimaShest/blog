@@ -1,7 +1,18 @@
-const initialPostState = {};
+import { ACTION_TYPE } from '../actions';
 
-export const postReducer = (state = initialPostState, action) => {
-	switch (action.type) {
+const initialPostState = {
+	id: null,
+	title: null,
+	imageUrl: null,
+	content: null,
+	publishedAt: null,
+	comments: [],
+};
+
+export const postReducer = (state = initialPostState, { type, payload }) => {
+	switch (type) {
+		case ACTION_TYPE.SET_POST:
+			return { ...state, ...payload };
 		default:
 			return state;
 	}

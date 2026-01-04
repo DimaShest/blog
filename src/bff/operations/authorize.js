@@ -11,9 +11,7 @@ export const authorize = async (authLogin, authPassword) => {
 		};
 	}
 
-	const { id, login, password, roleId } = user;
-
-	if (authPassword !== password) {
+	if (authPassword !== user.password) {
 		return {
 			error: 'Неверный пароль.',
 			res: null,
@@ -21,14 +19,15 @@ export const authorize = async (authLogin, authPassword) => {
 	}
 
 	delete user.password;
+	const hash = await sessions.create(user);
 
 	return {
 		error: null,
 		res: {
-			id,
-			login,
-			roleId,
-			session: sessions.create(user),
+			id: user.id,
+			login: user.login,
+			roleId: user.roleId,
+			session: hash,
 		},
 	};
 };

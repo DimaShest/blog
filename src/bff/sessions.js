@@ -1,19 +1,25 @@
-export const sessions = {
-	list: {},
+import { addSession, deleteSession, getSession } from './api';
 
-	create(user) {
+export const sessions = {
+	async create(user) {
 		const hash = Math.random().toFixed(50);
 
-		this.list[hash] = user;
+		await addSession(hash, user);
 
 		return hash;
 	},
+	async remove(hash) {
+		const session = await getSession(hash);
 
-	remove(hash) {
-		delete this.list[hash];
+		await deleteSession(session.id);
 	},
-	access(hash, accessRoles) {
-		const user = this.list[hash];
-		return accessRoles.includes(user?.roleId);
+	async access(hash, accessRoles) {
+		if (hash === null) {
+			return false;
+		}
+
+		const session = await getSession(hash);
+
+		return session.user && accessRoles.includes(session.user.roleId);
 	},
 };

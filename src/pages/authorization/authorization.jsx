@@ -54,9 +54,13 @@ const AuthorizationContainer = ({ className }) => {
 	useResetForm(reset);
 
 	const onSubmit = ({ login, password }) => {
-		server.authorize(login, password).then(({ error, res }) => {
-			if (error) setServerError(`Ошибка сервера: ${error}`);
-			if (res) dispatch(setUser(res));
+		server.authorize(login, password).then(({ error, res: userData }) => {
+			if (error) {
+				setServerError(`Ошибка сервера: ${error}`);
+			}
+
+			dispatch(setUser(userData));
+			sessionStorage.setItem('userData', JSON.stringify(userData));
 		});
 	};
 
