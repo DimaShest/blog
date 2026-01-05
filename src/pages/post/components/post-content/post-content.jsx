@@ -1,23 +1,28 @@
+import { useNavigate } from 'react-router-dom';
 import { H2, Icon } from '../../../../components';
+import { SpecialPanel } from '../special-panel/special-panel';
 import styled from 'styled-components';
-import { useSelector } from 'react-redux';
 
-const PostContentContainer = ({ className }) => {
-	const post = useSelector(({ post }) => post);
+const PostContentContainer = ({
+	className,
+	post: { id, title, imageUrl, publishedAt, content },
+}) => {
+	const navigate = useNavigate();
+
+	const onEditPost = () => {
+		navigate(`/post/${id}/edit`);
+	};
 
 	return (
 		<div className={className}>
-			<img src={post.imageUrl} alt={post.title} />
-			<H2>{post.title}</H2>
-			<div className="published-at">
-				<Icon id="fa-calendar-o" margin="0 10px 0 0" />
-				<div>{post.publishedAt}</div>
-			</div>
-			<div className="control-panel">
-				<Icon id="fa-trash-o" margin="0 0 0 10px" />
-				<Icon id="fa-pencil-square-o" />
-			</div>
-			<div className="post-content">{post.content}</div>
+			<img src={imageUrl} alt={title} />
+			<H2>{title}</H2>
+			<SpecialPanel
+				publishedAt={publishedAt}
+				editIcon={<Icon id="fa-pencil-square-o" onClick={onEditPost} />}
+				margin="-20px 0 0 0"
+			/>
+			<div className="post-content">{content}</div>
 		</div>
 	);
 };

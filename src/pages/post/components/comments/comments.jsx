@@ -6,12 +6,11 @@ import { addCommentAsync } from '../../../../actions';
 import { Comment } from './components';
 import styled from 'styled-components';
 
-const CommentsContainer = ({ className }) => {
+const CommentsContainer = ({ className, comments }) => {
 	const [newCommentContent, setNewCommentContent] = useState('');
 	const serverRequest = useServerRequest();
 	const dispatch = useDispatch();
 
-	const comments = useSelector(({ post }) => post.comments);
 	const userId = useSelector(({ user }) => user.id);
 	const postId = useSelector(({ post }) => post.id);
 	const session = useSelector(({ user }) => user.session);

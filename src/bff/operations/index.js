@@ -9,3 +9,4 @@ export * from './fetch-post';
 export * from './fetch-post-comments';
 export * from './create-post-comment';
 export * from './remove-post-comment';
+export * from './save-post';

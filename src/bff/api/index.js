@@ -12,3 +12,4 @@ export * from './get-post-comments';
 export * from './get-user-login';
 export * from './add-post-comment';
 export * from './delete-post-comment';
+export * from './update-post';
