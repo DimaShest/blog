@@ -30,15 +30,20 @@ const SpecialPanelContainer = ({ className, id, publishedAt, editIcon }) => {
 	return (
 		<div className={className}>
 			<div className="published-at">
-				<Icon id="fa-calendar-o" margin="0 10px 0 0" />
+				{publishedAt && (
+					<Icon inactive={true} id="fa-calendar-o" margin="0 10px 0 0" />
+				)}
 				<div>{publishedAt}</div>
 			</div>
+
 			<div className="control-panel">
-				<Icon
-					id="fa-trash-o"
-					margin="0 0 0 10px"
-					onClick={() => onRemovePost(id)}
-				/>
+				{publishedAt && (
+					<Icon
+						id="fa-trash-o"
+						margin="0 0 0 10px"
+						onClick={() => onRemovePost(id)}
+					/>
+				)}
 				{editIcon}
 			</div>
 		</div>

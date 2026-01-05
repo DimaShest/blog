@@ -14,3 +14,4 @@ export * from './add-post-comment';
 export * from './delete-post-comment';
 export * from './update-post';
 export * from './delete-post';
+export * from './add-post';

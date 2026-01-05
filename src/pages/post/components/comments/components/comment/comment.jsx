@@ -28,11 +28,11 @@ const CommentContainer = ({ className, postId, id, author, publishedAt, content 
 			<div className="comment-info">
 				<div className="author">
 					<div className="flex-row">
-						<Icon id="fa-user-circle-o" margin="0 5px 0 0" />
+						<Icon inactive={true} id="fa-user-circle-o" margin="0 5px 0 0" />
 						{author}
 					</div>
 					<div className="flex-row">
-						<Icon id="fa-calendar-o" margin="0 5px 0 0" />
+						<Icon inactive={true} id="fa-calendar-o" margin="0 5px 0 0" />
 						<div>{publishedAt}</div>
 					</div>
 				</div>

@@ -1,4 +1,4 @@
-import { updatePost } from '../api';
+import { addPost, updatePost } from '../api';
 import { ROLE } from '../constants';
 import { sessions } from '../sessions';
 
@@ -13,11 +13,12 @@ export const savePost = async (hash, newPost) => {
 			res: null,
 		};
 	}
-
-	const updatedPost = await updatePost(newPost);
+	let savedPost;
+	if (newPost.id === null) savedPost = await addPost(newPost);
+	else savedPost = await updatePost(newPost);
 
 	return {
 		error: null,
-		res: updatedPost,
+		res: savedPost,
 	};
 };

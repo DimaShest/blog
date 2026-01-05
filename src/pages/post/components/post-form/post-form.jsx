@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { savePostAsync } from '../../../../actions';
@@ -20,6 +20,8 @@ const PostFormContainer = ({
 	const titleRef = useRef(null);
 	const contentRef = useRef(null);
 
+	useLayoutEffect(() => {}, []);
+
 	const onSavePost = () => {
 		const newTitle = titleRef.current.value;
 		const newImageUrl = imageUrlRef.current.value;
@@ -32,7 +34,7 @@ const PostFormContainer = ({
 				imageUrl: newImageUrl,
 				content: newContent,
 			}),
-		).then(() => navigate(`/post/${id}`));
+		).then(({ id: postId }) => navigate(`/post/${postId}`));
 	};
 
 	return (
@@ -47,7 +49,7 @@ const PostFormContainer = ({
 				id={id}
 				publishedAt={publishedAt}
 				editIcon={<Icon id="fa-floppy-o" onClick={onSavePost} />}
-				margin="10px 0 0 0"
+				margin="15px 0 0 0"
 			/>
 			<div
 				ref={contentRef}
@@ -69,5 +71,7 @@ export const PostForm = styled(PostFormContainer)`
 
 	& .post-content {
 		white-space: break-spaces;
+		min-height: 80px;
+		border: solid 1px #000;
 	}
 `;
