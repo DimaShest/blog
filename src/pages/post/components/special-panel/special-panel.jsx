@@ -1,7 +1,32 @@
-import styled from 'styled-components';
+import { useDispatch } from 'react-redux';
+import { CLOSE_MODAL, openModal, removePostAsync } from '../../../../actions';
 import { Icon } from '../../../../components';
+import { useServerRequest } from '../../../../hooks';
+import styled from 'styled-components';
+import { useNavigate } from 'react-router-dom';
 
-const SpecialPanelContainer = ({ className, publishedAt, editIcon }) => {
+const SpecialPanelContainer = ({ className, id, publishedAt, editIcon }) => {
+	const dispatch = useDispatch();
+	const serverRequest = useServerRequest();
+	const navigate = useNavigate();
+
+	const onRemovePost = (postId) => {
+		dispatch(
+			openModal({
+				text: 'Удалить статью?',
+				onConfirm: () => {
+					dispatch(removePostAsync(serverRequest, postId)).then(() => {
+						navigate('/');
+					});
+					dispatch(CLOSE_MODAL);
+				},
+				onCancel: () => {
+					dispatch(CLOSE_MODAL);
+				},
+			}),
+		);
+	};
+
 	return (
 		<div className={className}>
 			<div className="published-at">
@@ -9,7 +34,11 @@ const SpecialPanelContainer = ({ className, publishedAt, editIcon }) => {
 				<div>{publishedAt}</div>
 			</div>
 			<div className="control-panel">
-				<Icon id="fa-trash-o" margin="0 0 0 10px" />
+				<Icon
+					id="fa-trash-o"
+					margin="0 0 0 10px"
+					onClick={() => onRemovePost(id)}
+				/>
 				{editIcon}
 			</div>
 		</div>

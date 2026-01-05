@@ -44,6 +44,7 @@ const PostFormContainer = ({
 			/>
 			<Input defaultValue={title} placeholder="Заголовок..." ref={titleRef} />
 			<SpecialPanel
+				id={id}
 				publishedAt={publishedAt}
 				editIcon={<Icon id="fa-floppy-o" onClick={onSavePost} />}
 				margin="10px 0 0 0"

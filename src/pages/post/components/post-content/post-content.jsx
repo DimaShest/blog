@@ -18,6 +18,7 @@ const PostContentContainer = ({
 			<img src={imageUrl} alt={title} />
 			<H2>{title}</H2>
 			<SpecialPanel
+				id={id}
 				publishedAt={publishedAt}
 				editIcon={<Icon id="fa-pencil-square-o" onClick={onEditPost} />}
 				margin="-20px 0 0 0"

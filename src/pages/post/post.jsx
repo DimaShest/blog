@@ -15,7 +15,6 @@ const PostContainer = ({ className }) => {
 	const post = useSelector(({ post }) => post);
 
 	useEffect(() => {
-		console.log('loadPost');
 		dispatch(loadPostAsync(serverRequest, params.id));
 	}, [dispatch, serverRequest, params.id, isEditing]);
 
