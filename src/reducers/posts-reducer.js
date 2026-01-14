@@ -1,6 +1,9 @@
 import { ACTION_TYPE } from '../actions';
 
-const initialPostsState = [];
+const initialPostsState = {
+	postsList: [],
+	paginationPagesTolalNumber: null,
+};
 
 export const postsReducer = (state = initialPostsState, action) => {
 	switch (action.type) {
