@@ -10,3 +10,5 @@ export * from './remove-comment-async';
 export * from './save-post-async';
 export * from './remove-post-async';
 export * from './reset-post';
+export * from './load-posts-async';
+export * from './set-posts';
