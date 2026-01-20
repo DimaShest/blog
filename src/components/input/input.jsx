@@ -9,6 +9,6 @@ export const Input = styled(InputContainer)`
 	margin: 0 0 10px 0;
 	width: ${({ width = '100%' }) => width};
 	height: 40px;
-	padding: 10px;
+	padding: ${({ padding }) => (padding ? padding : '10px')};
 	font-size: 18px;
 `;

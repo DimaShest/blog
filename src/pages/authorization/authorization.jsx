@@ -9,7 +9,6 @@ import { AuthFormError, Button, H2, Input } from '../../components';
 import { useResetForm } from '../../hooks';
 import { ROLE } from '../../constants';
 import { setUser } from '../../actions';
-import { selectUserRole } from '../../selectors';
 import styled from 'styled-components';
 
 const authFormSheme = yup.object().shape({
@@ -49,7 +48,7 @@ const AuthorizationContainer = ({ className }) => {
 
 	const [serverError, setServerError] = useState(null);
 	const dispatch = useDispatch();
-	const roleId = useSelector(selectUserRole);
+	const roleId = useSelector(({ user }) => user.roleId);
 
 	useResetForm(reset);
 

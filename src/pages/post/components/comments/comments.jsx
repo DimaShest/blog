@@ -5,6 +5,7 @@ import { Icon } from '../../../../components';
 import { addCommentAsync } from '../../../../actions';
 import { Comment } from './components';
 import styled from 'styled-components';
+import { ROLE } from '../../../../constants';
 
 const CommentsContainer = ({ className, comments }) => {
 	const [newCommentContent, setNewCommentContent] = useState('');
@@ -12,6 +13,7 @@ const CommentsContainer = ({ className, comments }) => {
 	const dispatch = useDispatch();
 
 	const userId = useSelector(({ user }) => user.id);
+	const roleId = useSelector(({ user }) => user.roleId);
 	const postId = useSelector(({ post }) => post.id);
 	const session = useSelector(({ user }) => user.session);
 
@@ -31,6 +33,7 @@ const CommentsContainer = ({ className, comments }) => {
 						onChange={({ target }) => setNewCommentContent(target.value)}
 						placeholder="Комментарий..."
 					></textarea>
+
 					<Icon
 						id="fa-paper-plane-o"
 						margin="0 0 0 5px"
@@ -48,6 +51,8 @@ const CommentsContainer = ({ className, comments }) => {
 						author={author}
 						publishedAt={publishedAt}
 						content={content}
+						session={session}
+						roleId={roleId}
 					/>
 				))}
 			</div>

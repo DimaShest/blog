@@ -1,7 +1,9 @@
 import { transformComment } from '../transformers';
 
-export const getPostComments = (postId) =>
-	fetch(`http://localhost:3005/comments?post_id=${postId}`)
+export const getComments = (postId) => {
+	const params = postId ? `?post_id=${postId}` : ``;
+
+	return fetch(`http://localhost:3005/comments${params}`)
 		.then((loadedComments) => loadedComments.json())
 		.then((loadedComments) => {
 			return (
@@ -9,3 +11,4 @@ export const getPostComments = (postId) =>
 				loadedComments.map((comment) => transformComment(comment))
 			);
 		});
+};

@@ -1,4 +1,4 @@
-import { getPostComments, getUserLogin } from '../api';
+import { getComments, getUserLogin } from '../api';
 import { ROLE } from '../constants';
 import { sessions } from '../sessions';
 
@@ -14,7 +14,7 @@ export const fetchPostComments = async (hash, postId) => {
 		};
 	}
 
-	const comments = await getPostComments(postId);
+	const comments = await getComments(postId);
 
 	comments.map((comment) => {
 		comment.author = getUserLogin(comment.authorId);

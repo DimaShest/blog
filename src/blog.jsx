@@ -15,6 +15,7 @@ const AppColumn = styled.div`
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
+	position: relative;
 	width: 1000px;
 	background-color: #fff;
 	min-height: 100vh;

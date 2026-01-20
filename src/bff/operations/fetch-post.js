@@ -1,8 +1,8 @@
-import { getPost, getPostComments, getUsers } from '../api';
+import { getPost, getComments, getUsers } from '../api';
 
 export const fetchPost = async (postId) => {
 	const post = await getPost(postId);
-	const comments = await getPostComments(postId);
+	const comments = await getComments(postId);
 	const users = await getUsers();
 
 	let commentsWithAuthors = [];

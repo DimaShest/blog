@@ -1,28 +1,17 @@
-import { getPostComments, getPosts } from '../api';
+import { getComments, getPosts } from '../api';
+import { getCommentsCount } from '../utils';
 
-const PAGE_POSTS_COUNT = 9;
+export const fetchPosts = async (searchPhrase, page, limit) => {
+	const { posts, link } = await getPosts(searchPhrase, page, limit);
+	const comments = await getComments();
 
-export const fetchPosts = async (paginationNumber) => {
-	const posts = await getPosts();
-
-	const postStartIndex = (paginationNumber - 1) * PAGE_POSTS_COUNT;
-	const paginationPagesTolalNumber = Math.ceil(posts.length / PAGE_POSTS_COUNT);
-
-	const postsCurrentPage = posts.slice(
-		postStartIndex,
-		postStartIndex + PAGE_POSTS_COUNT,
-	);
-
-	const comments = await Promise.all(
-		postsCurrentPage.map(({ id: postId }) => getPostComments(postId)),
-	);
-
-	for (let i = 0; i < postsCurrentPage.length; i++) {
-		postsCurrentPage[i].commentsCount = comments[i].length;
-	}
+	const postsWithCommentsCount = posts.map((post) => ({
+		...post,
+		commentsCount: getCommentsCount(comments, post.id),
+	}));
 
 	return {
 		error: null,
-		res: { postsList: postsCurrentPage, paginationPagesTolalNumber },
+		res: { posts: postsWithCommentsCount, link },
 	};
 };

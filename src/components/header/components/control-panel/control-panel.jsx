@@ -3,11 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { logout } from '../../../../actions';
 import { Button, Icon } from '../../../../components';
 import { ROLE } from '../../../../constants';
-import {
-	selectUserLogin,
-	selectUserRole,
-	selectUserSession,
-} from '../../../../selectors';
 import styled from 'styled-components';
 
 const RightAligned = styled.div`
@@ -25,9 +20,9 @@ const UserName = styled.div`
 export const ControlPanel = () => {
 	const navigate = useNavigate();
 	const dispatch = useDispatch();
-	const login = useSelector(selectUserLogin);
-	const roleId = useSelector(selectUserRole);
-	const session = useSelector(selectUserSession);
+	const login = useSelector(({ user }) => user.login);
+	const roleId = useSelector(({ user }) => user.roleId);
+	const session = useSelector(({ user }) => user.session);
 
 	const onLogout = () => {
 		dispatch(logout(session));
@@ -52,12 +47,17 @@ export const ControlPanel = () => {
 					margin="10px 0 0 0px"
 					onClick={() => navigate(-1)}
 				/>
-				<Link to="/post">
-					<Icon id="fa-file-text-o" margin="10px 0 0 16px" />
-				</Link>
-				<Link to="/users">
-					<Icon id="fa-users" margin="10px 0 0 16px" />
-				</Link>
+				{session && roleId === ROLE.ADMIN && (
+					<Link to="/post">
+						<Icon id="fa-file-text-o" margin="10px 0 0 16px" />
+					</Link>
+				)}
+
+				{session && roleId === ROLE.ADMIN && (
+					<Link to="/users">
+						<Icon id="fa-users" margin="10px 0 0 16px" />
+					</Link>
+				)}
 			</RightAligned>
 		</div>
 	);

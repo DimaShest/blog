@@ -2,37 +2,14 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Navigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { server } from '../../bff';
 import { AuthFormError, Button, H2, Input } from '../../components';
 import { useResetForm } from '../../hooks';
 import { ROLE } from '../../constants';
 import { setUser } from '../../actions';
-import { selectUserRole } from '../../selectors';
+import { regFormSheme } from './reg-form-sheme';
 import styled from 'styled-components';
-
-const regFormSheme = yup.object().shape({
-	login: yup
-		.string()
-		.required('Не заполненo поле «Логин»')
-		.matches(/^\w+$/, 'Неверно заполнен логин. Допускаются только буквы и цифры.')
-		.min(3, 'Неверно заполнен логин. Минимум 3 символа.')
-		.max(15, 'Неверно заполнен логин. Максимум 15 символов.'),
-	password: yup
-		.string()
-		.required('Не заполнено поле «Пароль»')
-		.matches(
-			/^[a-zA-Z0-9#%]+$/,
-			'Неверно заполнен пароль. Допускаются только буквы, цифры и знаки # %.',
-		)
-		.min(6, 'Неверно заполнен пароль. Минимум 6 символов.')
-		.max(30, 'Неверно заполнен пароль. Максимум 30 символов.'),
-	passcheck: yup
-		.string()
-		.required('Не заполненo поле «Повтор пароля»')
-		.oneOf([yup.ref('password'), null], 'Пароли не совпадают.'),
-});
 
 const RegistrationContainer = ({ className }) => {
 	const {
@@ -47,7 +24,7 @@ const RegistrationContainer = ({ className }) => {
 
 	const [serverError, setServerError] = useState(null);
 	const dispatch = useDispatch();
-	const roleId = useSelector(selectUserRole);
+	const roleId = useSelector(({ user }) => user.roleId);
 
 	const onSubmit = ({ login, password }) => {
 		server.register(login, password).then(({ error, res: userData }) => {

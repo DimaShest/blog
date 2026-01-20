@@ -12,3 +12,4 @@ export * from './remove-post-async';
 export * from './reset-post';
 export * from './load-posts-async';
 export * from './set-posts';
+export * from './reset-posts';

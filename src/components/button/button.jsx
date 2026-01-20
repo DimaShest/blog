@@ -13,6 +13,7 @@ const ButtonContainer = ({ className, children, ...props }) => {
 export const Button = styled(ButtonContainer)`
 	height: 32px;
 	width: ${({ width = '100%' }) => width};
+	min-width: 100px;
 	font-size: 18px;
 	font-weight: ${({ inactive }) => (inactive ? '600' : 'none')};
 	background: ${({ inactive }) => (inactive ? '#faf3f3' : 'default')};

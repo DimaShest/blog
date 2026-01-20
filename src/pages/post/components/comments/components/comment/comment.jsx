@@ -3,8 +3,18 @@ import { CLOSE_MODAL, openModal, removeCommentAsync } from '../../../../../../ac
 import { Icon } from '../../../../../../components';
 import styled from 'styled-components';
 import { useServerRequest } from '../../../../../../hooks';
+import { ROLE } from '../../../../../../constants';
 
-const CommentContainer = ({ className, postId, id, author, publishedAt, content }) => {
+const CommentContainer = ({
+	className,
+	postId,
+	id,
+	author,
+	publishedAt,
+	content,
+	session,
+	roleId,
+}) => {
 	const dispatch = useDispatch();
 	const serverRequest = useServerRequest();
 
@@ -38,7 +48,9 @@ const CommentContainer = ({ className, postId, id, author, publishedAt, content 
 				</div>
 				<div>{content}</div>
 			</div>
-			<Icon id="fa-trash-o" margin="0 0 0 5px" onClick={onRemoveComment} />
+			{session && (roleId === ROLE.ADMIN || roleId === ROLE.MODERATOR) && (
+				<Icon id="fa-trash-o" margin="0 0 0 5px" onClick={onRemoveComment} />
+			)}
 		</div>
 	);
 };

@@ -1,10 +1,9 @@
 import { useSelector } from 'react-redux';
 import { server } from '../bff';
-import { selectUserSession } from '../selectors';
 import { useCallback } from 'react';
 
 export const useServerRequest = () => {
-	const session = useSelector(selectUserSession);
+	const session = useSelector(({ user }) => user.session);
 
 	return useCallback(
 		(option, ...params) => {

@@ -12,9 +12,9 @@ const PostCardContainer = ({
 	return (
 		<div className={className} onClick={onClick}>
 			<img src={imageUrl} alt="alt" />
-			<div className="post-info">
+			<div className="post-info clearfix">
 				<h4>{title}</h4>
-				<div className="row-space-between">
+				<div className="date-and-comment-container">
 					<div className="row-space-between">
 						<Icon inactive={true} id="fa-calendar-o" margin="0 5px 0 0" />
 						{publishedAt}
@@ -30,9 +30,10 @@ const PostCardContainer = ({
 };
 
 export const PostCard = styled(PostCardContainer)`
-	width: 280px;
+	position: relative;
+	width: 284px;
 	border: 2px solid #000;
-	box-sizing: content-box;
+	padding-bottom: 25px;
 
 	:hover {
 		cursor: pointer;
@@ -46,15 +47,21 @@ export const PostCard = styled(PostCardContainer)`
 		padding: 0 10px 10px 10px;
 		display: flex;
 		flex-direction: column;
+	}
+
+	& .date-and-comment-container {
+		position: absolute;
+		bottom: 5px;
+		padding-top: 150px;
+		display: flex;
 		justify-content: space-between;
+		align-items: center;
+		width: calc(100% - 20px);
 	}
 
 	& .row-space-between {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-	}
-
-	& .column-space-between {
 	}
 `;

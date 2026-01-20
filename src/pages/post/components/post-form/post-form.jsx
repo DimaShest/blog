@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { savePostAsync } from '../../../../actions';
@@ -19,8 +19,6 @@ const PostFormContainer = ({
 	const imageUrlRef = useRef(null);
 	const titleRef = useRef(null);
 	const contentRef = useRef(null);
-
-	useLayoutEffect(() => {}, []);
 
 	const onSavePost = () => {
 		const newTitle = titleRef.current.value;

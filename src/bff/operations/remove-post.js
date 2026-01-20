@@ -1,4 +1,4 @@
-import { deletePost, deletePostComment, getPostComments } from '../api';
+import { deletePost, deletePostComment, getComments } from '../api';
 import { ROLE } from '../constants';
 import { sessions } from '../sessions';
 
@@ -16,7 +16,7 @@ export const removePost = async (hash, postId) => {
 
 	await deletePost(postId);
 
-	const comments = await getPostComments(postId);
+	const comments = await getComments(postId);
 
 	await Promise.all(comments.map(({ id: commentId }) => deletePostComment(commentId)));
 
