@@ -1,5 +1,5 @@
 import { updateUserRole } from '../api';
-import { ROLE } from '../constants';
+import { ROLE, ERROR } from '../constants';
 import { sessions } from '../sessions';
 
 export const setUserRole = async (hash, userId, userRole) => {
@@ -9,7 +9,7 @@ export const setUserRole = async (hash, userId, userRole) => {
 
 	if (!access) {
 		return {
-			error: 'У вас нет доступа.',
+			error: ERROR.ACCESS_DENIED,
 			res: null,
 		};
 	}

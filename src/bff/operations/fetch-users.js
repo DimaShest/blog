@@ -1,5 +1,5 @@
 import { getUsers } from '../api';
-import { ROLE } from '../constants';
+import { ROLE, ERROR } from '../constants';
 import { sessions } from '../sessions';
 
 export const fetchUsers = async (hash) => {
@@ -8,7 +8,7 @@ export const fetchUsers = async (hash) => {
 
 	if (!access) {
 		return {
-			error: 'У вас нет доступа.',
+			error: ERROR.ACCESS_DENIED,
 			res: null,
 		};
 	}

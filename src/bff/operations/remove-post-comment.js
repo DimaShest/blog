@@ -1,5 +1,5 @@
 import { deletePostComment } from '../api';
-import { ROLE } from '../constants';
+import { ROLE, ERROR } from '../constants';
 import { sessions } from '../sessions';
 import { fetchPost } from './fetch-post';
 
@@ -10,7 +10,7 @@ export const removePostComment = async (hash, commentId, postId) => {
 
 	if (!access) {
 		return {
-			error: 'У вас нет доступа.',
+			error: ERROR.ACCESS_DENIED,
 			res: null,
 		};
 	}

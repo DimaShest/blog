@@ -1,5 +1,5 @@
 import { addPostComment } from '../api';
-import { ROLE } from '../constants';
+import { ROLE, ERROR } from '../constants';
 import { sessions } from '../sessions';
 import { generateDate } from '../utils';
 import { fetchPost } from './fetch-post';
@@ -11,7 +11,7 @@ export const createPostComment = async (hash, postComment) => {
 
 	if (!access) {
 		return {
-			error: 'У вас нет доступа.',
+			error: ERROR.ACCESS_DENIED,
 			res: null,
 		};
 	}

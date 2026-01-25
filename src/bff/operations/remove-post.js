@@ -1,5 +1,5 @@
 import { deletePost, deletePostComment, getComments } from '../api';
-import { ROLE } from '../constants';
+import { ROLE, ERROR } from '../constants';
 import { sessions } from '../sessions';
 
 export const removePost = async (hash, postId) => {
@@ -9,7 +9,7 @@ export const removePost = async (hash, postId) => {
 
 	if (!access) {
 		return {
-			error: 'У вас нет доступа.',
+			error: ERROR.ACCESS_DENIED,
 			res: null,
 		};
 	}

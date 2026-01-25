@@ -1,40 +1,51 @@
 import { useEffect, useState } from 'react';
 import { useServerRequest } from '../../hooks';
-import { Content, H2 } from '../../components';
+import { PrivateContent, H2 } from '../../components';
 import { TableRow, UserRow } from './components';
 import { ROLE } from '../../constants';
 import styled from 'styled-components';
+import { useSelector } from 'react-redux';
+import { checkAccess } from '../../utils';
 
 const UsersContainer = ({ className }) => {
 	const [users, setUsers] = useState([]);
 	const [roles, setRoles] = useState([]);
-	const [errorMessage, setErrorMessage] = useState(null);
+	const [serverError, setServerError] = useState(null);
+	const userRole = useSelector(({ user }) => user.roleId);
 
 	const serverRequest = useServerRequest();
 	const [shouldUpdateUsers, setShouldUpdateUsers] = useState(false);
 
 	useEffect(() => {
+		if (!checkAccess([ROLE.ADMIN], userRole)) {
+			return;
+		}
+
 		Promise.all([serverRequest('fetchUsers'), serverRequest('fetchRoles')]).then(
 			([usersRes, rolesRes]) => {
 				if (usersRes.error || rolesRes.error) {
-					setErrorMessage(usersRes.error || rolesRes.error);
+					setServerError(usersRes.error || rolesRes.error);
 					return;
 				}
 				setUsers(usersRes.res);
 				setRoles(rolesRes.res);
 			},
 		);
-	}, [serverRequest, shouldUpdateUsers]);
+	}, [serverRequest, shouldUpdateUsers, userRole]);
 
 	const onRemoveUser = (userId) => {
+		if (checkAccess([ROLE.ADMIN], userRole)) {
+			return;
+		}
+
 		serverRequest('removeUser', userId).then(() => {
 			setShouldUpdateUsers(!shouldUpdateUsers);
 		});
 	};
 
 	return (
-		<div className={className}>
-			<Content error={errorMessage}>
+		<PrivateContent access={[ROLE.ADMIN]} serverError={serverError}>
+			<div className={className}>
 				<H2>Пользователи</H2>
 				<div>
 					<TableRow>
@@ -56,8 +67,8 @@ const UsersContainer = ({ className }) => {
 						/>
 					))}
 				</div>
-			</Content>
-		</div>
+			</div>
+		</PrivateContent>
 	);
 };
 
