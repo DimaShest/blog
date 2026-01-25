@@ -5,7 +5,6 @@ import { Icon } from '../../../../components';
 import { addCommentAsync } from '../../../../actions';
 import { Comment } from './components';
 import styled from 'styled-components';
-import { ROLE } from '../../../../constants';
 
 const CommentsContainer = ({ className, comments }) => {
 	const [newCommentContent, setNewCommentContent] = useState('');
@@ -13,7 +12,6 @@ const CommentsContainer = ({ className, comments }) => {
 	const dispatch = useDispatch();
 
 	const userId = useSelector(({ user }) => user.id);
-	const roleId = useSelector(({ user }) => user.roleId);
 	const postId = useSelector(({ post }) => post.id);
 	const session = useSelector(({ user }) => user.session);
 
@@ -52,7 +50,6 @@ const CommentsContainer = ({ className, comments }) => {
 						publishedAt={publishedAt}
 						content={content}
 						session={session}
-						roleId={roleId}
 					/>
 				))}
 			</div>
@@ -72,6 +69,7 @@ export const Comments = styled(CommentsContainer)`
 
 	& .new-comment {
 		display: flex;
+		grid-template-columns: 1fr 25px;
 	}
 
 	& textarea {

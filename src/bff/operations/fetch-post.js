@@ -6,7 +6,6 @@ export const fetchPost = async (postId) => {
 	try {
 		post = await getPost(postId);
 	} catch (err) {
-		console.log('err', err);
 		return { error: err, res: null };
 	}
 

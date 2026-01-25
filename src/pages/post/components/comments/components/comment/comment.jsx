@@ -1,9 +1,10 @@
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { CLOSE_MODAL, openModal, removeCommentAsync } from '../../../../../../actions';
 import { Icon } from '../../../../../../components';
-import styled from 'styled-components';
-import { useServerRequest } from '../../../../../../hooks';
 import { ROLE } from '../../../../../../constants';
+import { useServerRequest } from '../../../../../../hooks';
+import { checkAccess } from '../../../../../../utils';
+import styled from 'styled-components';
 
 const CommentContainer = ({
 	className,
@@ -13,10 +14,11 @@ const CommentContainer = ({
 	publishedAt,
 	content,
 	session,
-	roleId,
 }) => {
 	const dispatch = useDispatch();
 	const serverRequest = useServerRequest();
+	const userRole = useSelector(({ user }) => user.roleId);
+	const isAdminOrModerator = checkAccess([ROLE.ADMIN, ROLE.MODERATOR], userRole);
 
 	const onRemoveComment = () => {
 		dispatch(
@@ -48,7 +50,7 @@ const CommentContainer = ({
 				</div>
 				<div>{content}</div>
 			</div>
-			{session && (roleId === ROLE.ADMIN || roleId === ROLE.MODERATOR) && (
+			{session && isAdminOrModerator && (
 				<Icon id="fa-trash-o" margin="0 0 0 5px" onClick={onRemoveComment} />
 			)}
 		</div>
@@ -56,7 +58,8 @@ const CommentContainer = ({
 };
 
 export const Comment = styled(CommentContainer)`
-	display: flex;
+	display: grid;
+	grid-template-columns: 1fr 25px;
 
 	& .comment-info {
 		border: 1px solid #000;

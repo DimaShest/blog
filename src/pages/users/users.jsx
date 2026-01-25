@@ -3,9 +3,9 @@ import { useServerRequest } from '../../hooks';
 import { PrivateContent, H2 } from '../../components';
 import { TableRow, UserRow } from './components';
 import { ROLE } from '../../constants';
-import styled from 'styled-components';
 import { useSelector } from 'react-redux';
 import { checkAccess } from '../../utils';
+import styled from 'styled-components';
 
 const UsersContainer = ({ className }) => {
 	const [users, setUsers] = useState([]);

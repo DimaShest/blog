@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { savePostAsync } from '../../../../actions';
@@ -20,6 +20,16 @@ const PostFormContainer = ({
 	const titleRef = useRef(null);
 	const contentRef = useRef(null);
 
+	useEffect(() => {
+		if (imageUrl || title) {
+			imageUrlRef.current.value = imageUrl;
+			titleRef.current.value = title;
+		} else {
+			imageUrlRef.current.value = '';
+			titleRef.current.value = '';
+		}
+	});
+
 	const onSavePost = () => {
 		const newTitle = titleRef.current.value;
 		const newImageUrl = imageUrlRef.current.value;
@@ -37,17 +47,13 @@ const PostFormContainer = ({
 
 	return (
 		<div className={className}>
-			<Input
-				defaultValue={imageUrl}
-				placeholder="Url изображения..."
-				ref={imageUrlRef}
-			/>
-			<Input defaultValue={title} placeholder="Заголовок..." ref={titleRef} />
+			<Input placeholder="Url изображения..." ref={imageUrlRef} />
+			<Input placeholder="Заголовок..." ref={titleRef} />
 			<SpecialPanel
 				id={id}
 				publishedAt={publishedAt}
 				editIcon={<Icon id="fa-floppy-o" onClick={onSavePost} />}
-				margin="15px 0 0 0"
+				margin="15px 0 20px 0"
 			/>
 			<div
 				ref={contentRef}

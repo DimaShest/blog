@@ -373,27 +373,6 @@
       "id": 34
     },
     {
-      "post_id": "004",
-      "author_id": "001",
-      "published_at": "2028-04-29 22:42",
-      "content": "",
-      "id": 85
-    },
-    {
-      "post_id": "004",
-      "author_id": "001",
-      "published_at": "2032-02-18 15:23",
-      "content": "",
-      "id": 86
-    },
-    {
-      "post_id": "004",
-      "author_id": "001",
-      "published_at": "2031-11-25 13:10",
-      "content": "",
-      "id": 87
-    },
-    {
       "post_id": "008",
       "author_id": "001",
       "published_at": "2025-11-15 09:18",
@@ -446,6 +425,16 @@
         "roleId": 1
       },
       "id": 1
+    },
+    {
+      "hash": "0.56946084112966144363809917194885201752185821533203",
+      "user": {
+        "id": "2LqmMxq",
+        "login": "dima11",
+        "registeredAt": "2034-08-16 22:10",
+        "roleId": 2
+      },
+      "id": 2
     }
   ]
 }

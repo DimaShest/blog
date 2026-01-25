@@ -21,7 +21,7 @@ const PostContentContainer = ({
 				id={id}
 				publishedAt={publishedAt}
 				editIcon={<Icon id="fa-pencil-square-o" onClick={onEditPost} />}
-				margin="-20px 0 0 0"
+				margin="-20px 0 20px 0"
 			/>
 			<div className="post-content">{content}</div>
 		</div>
