@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 const TableRowContainer = ({ className, children }) => {
@@ -6,7 +7,6 @@ const TableRowContainer = ({ className, children }) => {
 
 export const TableRow = styled(TableRowContainer)`
 	display: flex;
-	// width: 100%;
 	align-items: center;
 	border: ${({ border }) => (border ? '1px solid #000' : 'none')};
 
@@ -31,3 +31,7 @@ export const TableRow = styled(TableRowContainer)`
 		padding: 5px;
 	}
 `;
+
+TableRow.propTypes = {
+	children: PropTypes.node.isRequired,
+};

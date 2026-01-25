@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import PropTypes from 'prop-types';
 import { CLOSE_MODAL, openModal, removePostAsync } from '../../../../actions';
 import { Icon } from '../../../../components';
 import { useServerRequest } from '../../../../hooks';
@@ -71,3 +72,9 @@ export const SpecialPanel = styled(SpecialPanelContainer)`
 		margin: -40px 0 10px 0;
 	}
 `;
+
+SpecialPanel.propTypes = {
+	id: PropTypes.string.isRequired,
+	publishedAt: PropTypes.string.isRequired,
+	editIcon: PropTypes.node.isRequired,
+};

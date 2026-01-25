@@ -6,6 +6,7 @@ import { Icon, Input } from '../../../../components';
 import { useServerRequest } from '../../../../hooks';
 import { SpecialPanel } from '../special-panel/special-panel';
 import { sanitizeContent } from './utils';
+import { PROP_TYPE } from '../../../../constants';
 import styled from 'styled-components';
 
 const PostFormContainer = ({
@@ -79,3 +80,7 @@ export const PostForm = styled(PostFormContainer)`
 		border: solid 1px #000;
 	}
 `;
+
+PostForm.propTypes = {
+	post: PROP_TYPE.POST.isRequired,
+};

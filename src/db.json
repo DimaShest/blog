@@ -170,209 +170,6 @@
       "id": 5
     },
     {
-      "post_id": "002",
-      "author_id": "001",
-      "published_at": "2026-11-21 00:17",
-      "content": "1",
-      "id": 6
-    },
-    {
-      "post_id": "002",
-      "author_id": "001",
-      "published_at": "2018-07-21 17:32",
-      "content": "1",
-      "id": 7
-    },
-    {
-      "post_id": "002",
-      "author_id": "001",
-      "published_at": "2039-08-26 04:08",
-      "content": "1",
-      "id": 8
-    },
-    {
-      "post_id": "002",
-      "author_id": "001",
-      "published_at": "2018-10-05 03:06",
-      "content": "1",
-      "id": 9
-    },
-    {
-      "post_id": "002",
-      "author_id": "001",
-      "published_at": "2033-03-22 00:31",
-      "content": "1",
-      "id": 10
-    },
-    {
-      "post_id": "002",
-      "author_id": "001",
-      "published_at": "2025-10-04 18:13",
-      "content": "1",
-      "id": 11
-    },
-    {
-      "post_id": "002",
-      "author_id": "001",
-      "published_at": "2037-12-14 05:28",
-      "content": "",
-      "id": 12
-    },
-    {
-      "post_id": "002",
-      "author_id": "001",
-      "published_at": "2034-06-19 08:59",
-      "content": "1",
-      "id": 13
-    },
-    {
-      "post_id": "002",
-      "author_id": "001",
-      "published_at": "2048-05-24 01:18",
-      "content": "1",
-      "id": 14
-    },
-    {
-      "post_id": "002",
-      "author_id": "001",
-      "published_at": "2040-09-11 09:35",
-      "content": "",
-      "id": 15
-    },
-    {
-      "post_id": "002",
-      "author_id": "001",
-      "published_at": "2044-06-08 06:57",
-      "content": "",
-      "id": 16
-    },
-    {
-      "post_id": "002",
-      "author_id": "001",
-      "published_at": "2032-08-24 08:44",
-      "content": "",
-      "id": 17
-    },
-    {
-      "post_id": "002",
-      "author_id": "001",
-      "published_at": "2021-01-14 07:21",
-      "content": "",
-      "id": 18
-    },
-    {
-      "post_id": "002",
-      "author_id": "001",
-      "published_at": "2036-05-10 23:13",
-      "content": "",
-      "id": 19
-    },
-    {
-      "post_id": "003",
-      "author_id": "001",
-      "published_at": "2035-08-07 03:25",
-      "content": "",
-      "id": 20
-    },
-    {
-      "post_id": "003",
-      "author_id": "001",
-      "published_at": "2047-09-12 13:27",
-      "content": "",
-      "id": 21
-    },
-    {
-      "post_id": "003",
-      "author_id": "001",
-      "published_at": "2027-05-28 15:16",
-      "content": "",
-      "id": 22
-    },
-    {
-      "post_id": "003",
-      "author_id": "001",
-      "published_at": "2023-10-08 01:53",
-      "content": "",
-      "id": 23
-    },
-    {
-      "post_id": "003",
-      "author_id": "001",
-      "published_at": "2038-10-04 17:07",
-      "content": "",
-      "id": 24
-    },
-    {
-      "post_id": "003",
-      "author_id": "001",
-      "published_at": "2024-08-23 15:24",
-      "content": "",
-      "id": 25
-    },
-    {
-      "post_id": "003",
-      "author_id": "001",
-      "published_at": "2029-12-13 21:44",
-      "content": "",
-      "id": 26
-    },
-    {
-      "post_id": "003",
-      "author_id": "001",
-      "published_at": "2032-10-08 14:51",
-      "content": "",
-      "id": 27
-    },
-    {
-      "post_id": "003",
-      "author_id": "001",
-      "published_at": "2018-04-11 18:15",
-      "content": "",
-      "id": 28
-    },
-    {
-      "post_id": "003",
-      "author_id": "001",
-      "published_at": "2021-06-02 18:09",
-      "content": "",
-      "id": 29
-    },
-    {
-      "post_id": "003",
-      "author_id": "001",
-      "published_at": "2018-06-22 17:10",
-      "content": "",
-      "id": 30
-    },
-    {
-      "post_id": "003",
-      "author_id": "001",
-      "published_at": "2047-04-26 10:21",
-      "content": "",
-      "id": 31
-    },
-    {
-      "post_id": "003",
-      "author_id": "001",
-      "published_at": "2018-11-02 19:20",
-      "content": "",
-      "id": 32
-    },
-    {
-      "post_id": "003",
-      "author_id": "001",
-      "published_at": "2033-10-15 14:05",
-      "content": "",
-      "id": 33
-    },
-    {
-      "post_id": "003",
-      "author_id": "001",
-      "published_at": "2031-12-03 06:03",
-      "content": "",
-      "id": 34
-    },
-    {
       "post_id": "008",
       "author_id": "001",
       "published_at": "2025-11-15 09:18",
@@ -406,18 +203,11 @@
       "published_at": "2034-02-18 02:45",
       "content": "",
       "id": 92
-    },
-    {
-      "post_id": "009",
-      "author_id": "001",
-      "published_at": "2034-04-09 11:26",
-      "content": "",
-      "id": 93
     }
   ],
   "sessions": [
     {
-      "hash": "0.63229838333326038313231265419744886457920074462891",
+      "hash": "0.80509564949497658403743116650730371475219726562500",
       "user": {
         "id": "001",
         "login": "dima",
@@ -427,12 +217,12 @@
       "id": 1
     },
     {
-      "hash": "0.56946084112966144363809917194885201752185821533203",
+      "hash": "0.91275105541958179156125652298214845359325408935547",
       "user": {
-        "id": "2LqmMxq",
-        "login": "dima11",
-        "registeredAt": "2034-08-16 22:10",
-        "roleId": 2
+        "id": "001",
+        "login": "dima",
+        "registeredAt": "2025-10-22 21:12",
+        "roleId": 1
       },
       "id": 2
     }

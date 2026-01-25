@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { Button } from '../../../../components';
 import styled from 'styled-components';
 
@@ -33,3 +34,9 @@ export const Pagination = styled(PaginationContainer)`
 	position: absolute;
 	bottom: 160px;
 `;
+
+Pagination.propTypes = {
+	page: PropTypes.number.isRequired,
+	lastPage: PropTypes.number.isRequired,
+	setPage: PropTypes.func.isRequired,
+};

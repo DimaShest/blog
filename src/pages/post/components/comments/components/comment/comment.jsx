@@ -5,6 +5,7 @@ import { ROLE } from '../../../../../../constants';
 import { useServerRequest } from '../../../../../../hooks';
 import { checkAccess } from '../../../../../../utils';
 import styled from 'styled-components';
+import PropTypes from 'prop-types';
 
 const CommentContainer = ({
 	className,
@@ -79,3 +80,12 @@ export const Comment = styled(CommentContainer)`
 		align-items: center;
 	}
 `;
+
+Comment.propTypes = {
+	postId: PropTypes.string.isRequired,
+	id: PropTypes.number.isRequired,
+	author: PropTypes.string.isRequired,
+	publishedAt: PropTypes.string.isRequired,
+	content: PropTypes.string.isRequired,
+	session: PropTypes.oneOf([PropTypes.string, PropTypes.exact(null)]).isRequired,
+};

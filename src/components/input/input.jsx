@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
 import styled from 'styled-components';
 
@@ -12,3 +13,7 @@ export const Input = styled(InputContainer)`
 	padding: ${({ padding }) => (padding ? padding : '10px')};
 	font-size: 18px;
 `;
+
+Input.propTypes = {
+	width: PropTypes.string,
+};

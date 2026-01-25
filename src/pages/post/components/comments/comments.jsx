@@ -5,6 +5,8 @@ import { Icon } from '../../../../components';
 import { addCommentAsync } from '../../../../actions';
 import { Comment } from './components';
 import styled from 'styled-components';
+import PropTypes from 'prop-types';
+import { PROP_TYPE } from '../../../../constants';
 
 const CommentsContainer = ({ className, comments }) => {
 	const [newCommentContent, setNewCommentContent] = useState('');
@@ -86,3 +88,7 @@ export const Comments = styled(CommentsContainer)`
 		flex-direction: column;
 	}
 `;
+
+Comments.propTypes = {
+	comments: PropTypes.arrayOf(PROP_TYPE.COMMENT),
+};
